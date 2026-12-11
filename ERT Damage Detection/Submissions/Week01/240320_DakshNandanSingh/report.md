@@ -1,8 +1,13 @@
-Part A: Physics
-A1. With insulated sides and no charge storage in steady state, ∇·J = 0. In 1D this is dJ/dx = 0, so J is constant along the whole bar, including across x = d. The current entering at x = 0 is I, so J = I/A in both layers.
+## Part A — Physics
 
-A2. φ is continuous at x = d (otherwise E would be infinite there). J is continuous (A1). E jumps: E = J/σ, so E1 = J/σ1 and E2 = J/σ2, giving
+### A1. Why is the current density J the same in both layers?
 
-E2/E1 = σ1/σ2.
+In steady-state conduction with no internal charge sources or sinks, charge conservation requires ∇·**J** = 0. Because the sides of the bar are electrically insulated, current flows strictly along the x-axis (**J** = J(x)x̂), reducing the divergence equation to dJ/dx = 0. Integrating along the bar shows that J is constant throughout both layers (and equals I/A everywhere).
 
-For my data this is 14.45: the field in layer 2 is about 14 times that in layer 1.
+### A2. Continuity at the interface x = d and the ratio E<sub>2</sub> / E<sub>1</sub>
+
+* **Continuous:** Both the electric potential φ (otherwise the electric field E = −dφ/dx would be infinite) and the normal current density J (by conservation of charge, ∇·**J** = 0) are continuous across x = d.
+* **Jumps:** The electric field E jumps discontinuously at x = d because the conductivity changes.
+* **Ratio:** Using Ohm's law J = σ<sub>1</sub>E<sub>1</sub> = σ<sub>2</sub>E<sub>2</sub>, we get:
+
+E<sub>2</sub> / E<sub>1</sub> = σ<sub>1</sub> / σ<sub>2</sub>
