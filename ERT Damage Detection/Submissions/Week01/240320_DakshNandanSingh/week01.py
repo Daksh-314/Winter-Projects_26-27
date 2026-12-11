@@ -34,11 +34,15 @@ def design_matrix(x, d, L, J, offset=True):
 def solve_normal(A, b):
     """Solve min ||A theta - b|| with the normal equations (A^T A) theta = A^T b.
     Use np.linalg.solve, not lstsq or inv."""
+    A = np.asarray(A, dtype=float)
+    b = np.asarray(b, dtype=float)
     return np.linalg.solve(A.T @ A, A.T @ b)
 
 
 def solve_lstsq(A, b):
     """Solve min ||A theta - b|| with np.linalg.lstsq."""
+    A = np.asarray(A, dtype=float)
+    b = np.asarray(b, dtype=float)
     return np.linalg.lstsq(A, b, rcond=None)[0]
 
 
@@ -48,10 +52,14 @@ def fit_bar(x, v, d, L, current, area, offset=True):
     Returns a dict with keys 'sigma1', 'sigma2' [S/m] and 'v0' [V]
     ('v0' must be 0.0 when offset=False). Use solve_lstsq.
     """
-    J = current / area
-    A = design_matrix(x, d, L, J, offset=offset)
-    theta = solve_lstsq(A, v)
-    return {
-      "sigma1": float(1.0 / theta[0]),
-      "sigma2": float(1.0 / theta[1]),
-      "v0": float(theta[2]) if offset else 0.0,
+    J = float(current) / float(area)
+    X = design_matrix(x, d, L, J, offset)
+    V = np.asarray(v, dtype=float)
+    m = solve_lstsq(X, V)
+    r1 = m[0]
+    r2 = m[1]
+    sigma1 = float(1.0 / r1)
+    sigma2 = float(1.0 / r2)
+    v0 = float(m[2]) if offset else 0.0
+    return {"sigma1": sigma1, "sigma2": sigma2, "v0": v0}
+
